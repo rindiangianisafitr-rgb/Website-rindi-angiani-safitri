@@ -1,39 +1,267 @@
 
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Website - Rindi</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7fa);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #744254;
+        }
+
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 160, 190, 0.25);
+            animation: float 7s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        .bubble:nth-child(1) {
+            width: 180px;
+            height: 180px;
+            top: 5%;
+            left: 5%;
+        }
+
+        .bubble:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            bottom: 10%;
+            right: 8%;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 65%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            padding: 45px 25px;
+            text-align: center;
+        }
+
+        header {
+            animation: fadeDown 1s ease forwards;
+        }
+
+        h1 {
+            color: #c45b83;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #987080;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 20px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(194, 99, 137, 0.12);
+            border: 1px solid #ffe0eb;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            transition: 0.35s ease;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(194, 99, 137, 0.2);
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #c45b83;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #987080;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e88eae, #cc648d);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(204, 100, 141, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #d66f98, #b94c78);
+            transform: scale(1.07);
+            box-shadow: 0 8px 20px rgba(204, 100, 141, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            margin-top: 55px;
+            font-size: 13px;
+            color: #b08094;
+            animation: fadeUp 1s ease 0.9s both;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                padding: 35px 15px;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
     <div class="container">
-        <h1>Welcome to My Website</h1>
-        <p>Silakan pilih dokumen yang ingin kamu lihat</p>
+
+        <header>
+            <h1>Welcome to My Website</h1>
+            <p class="subtitle">
+                Silakan pilih dokumen yang ingin kamu lihat ♡
+            </p>
+        </header>
 
         <div class="menu">
 
             <div class="card">
+                <div class="icon">📄</div>
                 <h2>Lamaran Pekerjaan</h2>
                 <p>Dokumen surat lamaran pekerjaan saya.</p>
-                <a href="https://ap.wps.com/cms/docs/d/cbPaeaevm3umR9yt?sa=601.1074&refer=copylink" target="_blank">
-                    Open Document
+                <a class="btn"
+                   href="https://ap.wps.com/cms/docs/d/cbPaeaevm3umR9yt?sa=601.1074&refer=copylink"
+                   target="_blank" rel="noopener noreferrer">
+                    Open Document ↗
                 </a>
             </div>
 
             <div class="card">
+                <div class="icon">💻</div>
                 <h2>CV Website</h2>
                 <p>Curriculum Vitae dalam bentuk website.</p>
-                <a href="https://rindiangianisafitr-rgb.github.io/Rindi/" target="_blank">
-                    Open Website
+                <a class="btn"
+                   href="https://rindiangianisafitr-rgb.github.io/Rindi/"
+                   target="_blank" rel="noopener noreferrer">
+                    Open Website ↗
                 </a>
             </div>
 
             <div class="card">
+                <div class="icon">📑</div>
                 <h2>CV PPT</h2>
                 <p>Curriculum Vitae dalam bentuk PowerPoint.</p>
-                <a href="https://canva.link/8i57pm97n7725wk" target="_blank">
-                    Open CV PPT
+                <a class="btn"
+                   href="https://canva.link/8i57pm97n7725wk"
+                   target="_blank" rel="noopener noreferrer">
+                    Open CV PPT ↗
                 </a>
             </div>
 
@@ -41,9 +269,10 @@
 
         <footer>
             <p>© 2026 | Rindi Angiani Safitri</p>
+            <p>Thank you for visiting my website ♡</p>
         </footer>
+
     </div>
 
-    <script src="script.js"></script>
 </body>
 </html>
